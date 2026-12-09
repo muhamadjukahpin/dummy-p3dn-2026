@@ -146,10 +146,23 @@ body.p3dn-body {
 }
 
 .p3dn-grid {
-    display: grid;
-    /* ikut lebar wadah, bukan layar: tema microsite-01 dibatasi 480px -> 1 kolom */
-    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    /* flex (bukan grid) supaya baris terakhir yang tidak penuh tetap di tengah.
+       Lebar kartu 240-280px -> 4 per baris di 1180px, 1 per baris di HP */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
     gap: 20px;
+}
+
+.p3dn-grid > .p3dn-card {
+    flex: 1 1 240px;
+    max-width: 280px;
+}
+
+@media (max-width: 640px) {
+    .p3dn-grid > .p3dn-card {
+        max-width: none;
+    }
 }
 
 .p3dn-card {

@@ -16,8 +16,7 @@
         "9004": "Peserta (Asosiasi/Perusahaan)",
         "9005": "Narasumber",
         "9006": "Penerima Penghargaan",
-        "9007": "Exhibitor (Booth Pameran)",
-        "9008": "Peserta Coaching Clinic"
+        "9007": "Exhibitor (Booth Pameran)"
 };
 
     var STORE = 'p3dn_demo_guests';

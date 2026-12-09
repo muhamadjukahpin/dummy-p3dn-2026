@@ -53,11 +53,6 @@
             id: 9007, color: '#e11d48', badge: 'EXHIBITOR',
             title: 'Exhibitor (Booth Pameran)',
             icon: '<path d="M3 9l1.5-5h15L21 9M3 9v11h18V9M3 9h18M9 20v-6h6v6"/>'
-        },
-        {
-            id: 9008, color: '#f97316', btnText: '#1f0a00', badge: 'COACHING CLINIC',
-            title: 'Peserta Coaching Clinic',
-            icon: '<path d="M2 3h20M21 3v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V3M7 21l5-5 5 5"/>'
         }
     ];
     /* ========================== */
