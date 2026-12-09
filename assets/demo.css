@@ -1,0 +1,41 @@
+/* khusus dummy: bukan bagian custom CSS production */
+html {
+    background: #070b16;
+}
+
+html, body {
+    margin: 0;
+}
+
+body {
+    background: #0a0f1e;
+}
+
+.demo-bar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    padding: 6px 12px;
+    background: #d4a72c;
+    color: #1f1300;
+    font: 700 12px/1.4 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    letter-spacing: .04em;
+    text-align: center;
+}
+
+#wrapper {
+    width: 100%;
+    max-width: 100%;
+}
+
+#section-rsvp {
+    position: relative;
+    box-sizing: border-box;
+}
+
+.demo-footer {
+    padding: 24px 12px 32px;
+    color: #94a3b8;
+    font: 13px 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    text-align: center;
+}

@@ -1,0 +1,557 @@
+/* =====================================================================
+ * P3DN 2026 - event 3781 (pasangan custom-js.js)
+ * Tempel di Webinv > Setting > Theme > Custom CSS.
+ * Class body: p3dn-body + p3dn-mode-cards | p3dn-mode-form | p3dn-mode-personal
+ * ===================================================================== */
+
+/* ---------- latar halaman (hapus blok ini kalau latar diatur di page builder) ---------- */
+/* halaman pendek: sisa layar di bawah body tetap gelap */
+html:has(body.p3dn-body) {
+    background: #070b16;
+}
+
+body.p3dn-body {
+    min-height: 100vh;
+    background: radial-gradient(1200px 600px at 50% -10%, #16213d 0%, #0a0f1e 55%, #070b16 100%) fixed !important;
+    color: #cbd5e1;
+}
+
+/* ---------- tampil/sembunyi per mode ---------- */
+.p3dn-mode-cards #form-rsvp-general_custom,
+.p3dn-mode-cards .quota-sudah-habis,
+.p3dn-mode-form .input-guest-category,
+.p3dn-mode-personal #form-rsvp,
+.p3dn-mode-personal .custom-elmidxhitler01,
+.p3dn-mode-personal .migun-qrcode-guest {
+    display: none !important;
+}
+
+/* opsional: beri class ini ke elemen page builder yang hanya untuk halaman tertentu */
+.p3dn-mode-personal .p3dn-only-general,
+.p3dn-mode-cards .p3dn-only-personal,
+.p3dn-mode-form .p3dn-only-personal {
+    display: none !important;
+}
+
+/* ---------- umum ---------- */
+.p3dn-app,
+.p3dn-mode-form #form-rsvp-general_custom {
+    font-family: 'Inter', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    box-sizing: border-box;
+}
+
+.p3dn-app *,
+.p3dn-app *::before,
+.p3dn-app *::after {
+    box-sizing: border-box;
+}
+
+.p3dn-h2 {
+    margin: 0;
+    color: #fff;
+    font-size: 24px;
+    font-weight: 800;
+    line-height: 1.25;
+    letter-spacing: -.01em;
+}
+
+.p3dn-lead {
+    margin: 8px 0 0;
+    color: #94a3b8;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.p3dn-eyebrow {
+    color: #d4a72c;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+}
+
+.p3dn-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex: 0 0 48px;
+    border-radius: 12px;
+    background: #1b2335;
+    border: 1px solid #2a3449;
+    color: #fff;
+}
+
+.p3dn-badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 10.5px;
+    font-weight: 800;
+    letter-spacing: .04em;
+    text-transform: uppercase;
+    white-space: nowrap;
+    color: var(--c);
+    background: color-mix(in srgb, var(--c) 14%, transparent);
+    border: 1px solid color-mix(in srgb, var(--c) 45%, transparent);
+}
+
+.p3dn-btn,
+.p3dn-mode-form #submit_rsvp_general_custom {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 44px;
+    padding: 10px 16px;
+    border: 0;
+    border-radius: 10px;
+    background: var(--c, #d4a72c);
+    color: var(--ct, #fff) !important;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.3;
+    text-align: center;
+    text-decoration: none !important;
+    text-transform: none;
+    cursor: pointer;
+    transition: filter .15s ease, transform .15s ease;
+}
+
+.p3dn-btn:hover,
+.p3dn-mode-form #submit_rsvp_general_custom:hover {
+    filter: brightness(1.1);
+    transform: translateY(-1px);
+}
+
+.p3dn-mode-form #submit_rsvp_general_custom[disabled] {
+    opacity: .7;
+    cursor: wait;
+    transform: none;
+}
+
+/* ---------- KARTU KATEGORI ---------- */
+.p3dn-cards-wrap {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+.p3dn-cards-head {
+    text-align: center;
+    margin-bottom: 28px;
+}
+
+.p3dn-grid {
+    display: grid;
+    /* ikut lebar wadah, bukan layar: tema microsite-01 dibatasi 480px -> 1 kolom */
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr));
+    gap: 20px;
+}
+
+.p3dn-card {
+    display: flex;
+    flex-direction: column;
+    padding: 28px;
+    border-radius: 18px;
+    background: linear-gradient(180deg, #111827 0%, #0d1322 100%);
+    border: 1px solid #1f2a3d;
+    transition: border-color .2s ease, transform .2s ease, box-shadow .2s ease;
+}
+
+.p3dn-card:hover {
+    border-color: color-mix(in srgb, var(--c) 55%, #1f2a3d);
+    transform: translateY(-3px);
+    box-shadow: 0 14px 34px -18px color-mix(in srgb, var(--c) 70%, transparent);
+}
+
+.p3dn-card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.p3dn-card-title {
+    margin: 0 0 6px;
+    color: #fff;
+    font-size: 19px;
+    font-weight: 800;
+    line-height: 1.3;
+}
+
+.p3dn-card-sub {
+    color: #d4a72c;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.45;
+}
+
+.p3dn-card-desc {
+    flex: 1;
+    margin: 12px 0 20px;
+    color: #94a3b8;
+    font-size: 13.5px;
+    line-height: 1.65;
+}
+
+/* judul acara di atas kartu */
+.p3dn-h1 {
+    margin: 0;
+    color: #fff;
+    font-size: clamp(26px, 4vw, 38px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -.01em;
+}
+
+.p3dn-event {
+    margin-top: 8px;
+    color: #d4a72c;
+    font-size: clamp(15px, 2vw, 19px);
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+.p3dn-date {
+    display: inline-block;
+    margin-top: 10px;
+    padding: 5px 14px;
+    border-radius: 999px;
+    background: #1b2335;
+    border: 1px solid #2a3449;
+    color: #e2e8f0;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.p3dn-card .p3dn-card-title {
+    font-size: 18px;
+}
+
+.p3dn-btn-off,
+.p3dn-btn-off:hover {
+    background: #1f2937;
+    color: #6b7280 !important;
+    cursor: not-allowed;
+    filter: none;
+    transform: none;
+}
+
+/* ---------- FORM ---------- */
+.p3dn-mode-form .migun-form-rsvp {
+    max-width: 744px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 12px 40px;
+    box-sizing: border-box;
+}
+
+.p3dn-form-head {
+    padding: 28px 28px 8px;
+    border-radius: 18px 18px 0 0;
+    background: #111827;
+    border: 1px solid #1f2a3d;
+    border-bottom: 0;
+    scroll-margin-top: 16px;
+}
+
+.p3dn-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 18px;
+    color: #94a3b8 !important;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: none !important;
+}
+
+.p3dn-back:hover {
+    color: #fff !important;
+}
+
+.p3dn-form-title {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+}
+
+.p3dn-form-title .p3dn-badge {
+    margin-bottom: 8px;
+}
+
+.p3dn-form-title .p3dn-icon {
+    color: var(--c);
+}
+
+.p3dn-mode-form #form-rsvp-general_custom {
+    padding: 12px 28px 28px;
+    border-radius: 0 0 18px 18px;
+    background: #111827;
+    border: 1px solid #1f2a3d;
+    border-top: 0;
+    text-align: left;
+}
+
+.p3dn-mode-form #form-rsvp-general_custom .uk-form-label {
+    display: block;
+    margin-bottom: 6px;
+    color: #e2e8f0;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.p3dn-mode-form #form-rsvp-general_custom .p3dn-req .uk-form-label::after {
+    content: ' *';
+    color: #f87171;
+}
+
+.p3dn-mode-form #form-rsvp-general_custom .uk-input,
+.p3dn-mode-form #form-rsvp-general_custom .uk-select,
+.p3dn-mode-form #form-rsvp-general_custom .uk-textarea,
+.p3dn-mode-form #form-rsvp-general_custom textarea {
+    width: 100%;
+    height: 46px;
+    min-height: 46px;
+    padding: 10px 14px;
+    border-radius: 10px;
+    border: 1px solid #2a3449;
+    background: #0b1120;
+    color: #fff;
+    font-size: 15px;
+    line-height: 1.5;
+    resize: vertical;
+    /* uikit men-transisikan warna; class mode dipasang JS setelah render -> sempat putih */
+    transition: box-shadow .15s ease;
+}
+
+.p3dn-mode-form #form-rsvp-general_custom textarea {
+    height: auto;
+}
+
+.p3dn-mode-form #form-rsvp-general_custom .uk-input::placeholder,
+.p3dn-mode-form #form-rsvp-general_custom textarea::placeholder {
+    color: #5b6880;
+}
+
+.p3dn-mode-form #form-rsvp-general_custom .uk-input:focus,
+.p3dn-mode-form #form-rsvp-general_custom .uk-select:focus,
+.p3dn-mode-form #form-rsvp-general_custom textarea:focus {
+    outline: none;
+    border-color: var(--c);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--c) 25%, transparent);
+}
+
+.p3dn-mode-form #form-rsvp-general_custom .uk-text-meta {
+    color: #7c8aa3;
+    font-size: 12px;
+}
+
+.p3dn-mode-form #form-rsvp-general_custom .input-rsvp-general-submit {
+    margin-top: 28px;
+}
+
+/* ---------- HALAMAN PERSONAL (QR) ---------- */
+.p3dn-ticket-wrap {
+    max-width: 460px;
+    margin: 0 auto;
+    padding: 24px 16px 40px;
+}
+
+.p3dn-ticket {
+    padding: 28px 24px;
+    border-radius: 20px;
+    background: #111827;
+    border: 1px solid #1f2a3d;
+    border-top: 4px solid var(--c);
+    text-align: center;
+}
+
+.p3dn-ticket-head {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.p3dn-check {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: rgba(16, 185, 129, .15);
+    color: #34d399;
+}
+
+.p3dn-qr {
+    display: inline-block;
+    padding: 14px;
+    border-radius: 16px;
+    background: #fff;
+}
+
+.p3dn-qr img {
+    display: block;
+    width: 240px;
+    max-width: 100%;
+    height: auto;
+}
+
+.p3dn-qr-empty {
+    width: 240px;
+    padding: 40px 16px;
+    color: #334155;
+    font-size: 14px;
+}
+
+.p3dn-code {
+    margin-top: 12px;
+    color: #fff;
+    font-family: ui-monospace, Menlo, Consolas, monospace;
+    font-size: 18px;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.p3dn-data {
+    margin: 20px 0;
+    padding: 0;
+    text-align: left;
+    border-top: 1px solid #1f2a3d;
+}
+
+.p3dn-data > div {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid #1f2a3d;
+}
+
+.p3dn-data dt {
+    color: #7c8aa3;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.p3dn-data dd {
+    margin: 0;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    text-align: right;
+    word-break: break-word;
+}
+
+.p3dn-ss {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    background: rgba(245, 158, 11, .12);
+    border: 1px solid rgba(245, 158, 11, .5);
+    color: #fcd34d;
+    text-align: left;
+}
+
+.p3dn-ss b {
+    display: block;
+    margin-bottom: 4px;
+    color: #fbbf24;
+    font-size: 14px;
+    letter-spacing: .02em;
+}
+
+.p3dn-ss span {
+    color: #fde68a;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.p3dn-ss-icon {
+    flex: 0 0 auto;
+    margin-top: 2px;
+}
+
+.p3dn-note {
+    margin: 16px 0 0;
+    color: #7c8aa3;
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.p3dn-link {
+    color: #cbd5e1;
+    word-break: break-all;
+}
+
+/* ---------- responsif ---------- */
+@media (max-width: 640px) {
+    .p3dn-card {
+        padding: 22px;
+    }
+
+    .p3dn-h2 {
+        font-size: 21px;
+    }
+
+    .p3dn-form-head {
+        padding: 22px 18px 6px;
+    }
+
+    .p3dn-mode-form #form-rsvp-general_custom {
+        padding: 10px 18px 22px;
+    }
+}
+
+/* ---------- penyesuaian tema 999-microsite-01 ---------- */
+.p3dn-body #wrapper {
+    box-shadow: none;
+}
+
+.p3dn-body #section-rsvp {
+    background: transparent !important;
+}
+
+.p3dn-body #section-rsvp .sec-content {
+    width: 100%;
+    left: 0;
+    right: 0;
+    top: 0;
+    padding: 24px 12px 40px; /* nav bawah sudah dihapus */
+}
+
+/* tema memberi padding 40px kiri-kanan ke setiap .uk-margin di form */
+.p3dn-body #section-rsvp form .uk-margin {
+    padding-left: 0;
+    padding-right: 0;
+}
+
+.p3dn-body #section-rsvp .p3dn-cards-wrap,
+.p3dn-body #section-rsvp .p3dn-ticket-wrap {
+    padding: 0 0 24px;
+}
+
+.p3dn-mode-form #section-rsvp .migun-form-rsvp {
+    padding: 0 0 24px;
+}
+
+/* judul bawaan "Konfirmasi Kehadiran" diganti judul dari JS */
+.p3dn-body #section-rsvp .sec-content > h3.title {
+    display: none;
+}
+
+/* modal "Buka Undangan" tema microsite-01 (JS juga membuangnya) */
+#modal-welcome {
+    display: none !important;
+}
