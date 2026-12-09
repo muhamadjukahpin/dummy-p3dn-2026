@@ -569,3 +569,35 @@ body.p3dn-body {
 #modal-welcome {
     display: none !important;
 }
+
+/* footer tema "Created with [heart] by Migunesia": heart SVG ber-stroke hitam -> tak terlihat di latar gelap.
+   Disamakan dengan dummy: abu-abu, heart terisi, Migunesia tidak biru */
+.p3dn-body #footer,
+.p3dn-body #footer span {
+    color: #94a3b8 !important;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    font-size: 13px;
+    text-align: center;
+}
+
+.p3dn-body #footer svg {
+    width: 12px;
+    height: 12px;
+    margin: 0 4px;
+    vertical-align: -1px;
+}
+
+.p3dn-body #footer svg path {
+    fill: currentColor;
+    stroke: currentColor;
+}
+
+.p3dn-body #footer a {
+    margin-left: 4px;
+    color: inherit !important;
+    text-decoration: none;
+}
+
+.p3dn-body #footer a:hover {
+    text-decoration: underline;
+}
