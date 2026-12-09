@@ -13,31 +13,31 @@
 (function () {
     /* ====== ISI DI SINI ====== */
     var EVENT_TITLE = 'Konfirmasi Kehadiran';
-    var EVENT_SUBTITLE = 'Pameran dan Penghargaan P3DN Kemenperin 2026';
-    var EVENT_DATE = ''; // contoh: 'Rabu, 16 Desember 2026' (kosong = tidak ditampilkan)
+    var EVENT_SUBTITLE = 'Pameran dan Penghargaan Penggunaan Produk Dalam Negeri Kementerian Perindustrian';
+    var EVENT_DATE = 'Jakarta, 14 Desember 2026'; // kosong = tidak ditampilkan
 
     // id = category_id di portal (0 = belum diisi -> tombol nonaktif)
     // name = nama kategori di portal (dipakai mencocokkan kategori di halaman ?c=)
     var CATS = [
         {
-            id: 9001, color: '#0ea5e9', badge: 'PESERTA',
-            title: 'Peserta (Badan Usaha)',
-            icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'
-        },
-        {
-            id: 9002, color: '#3b82f6', badge: 'PESERTA',
+            id: 9001, color: '#3b82f6', badge: 'PESERTA',
             title: 'Peserta (Kementerian/Lembaga)',
             icon: '<path d="M3 22h18M6 18v-7M10 18v-7M14 18v-7M18 18v-7M12 2l8 5H4z"/>'
         },
         {
-            id: 9003, color: '#14b8a6', badge: 'PESERTA',
-            title: 'Peserta (Asosiasi/Perusahaan)',
-            icon: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>'
-        },
-        {
-            id: 9004, color: '#22c55e', btnText: '#052e16', badge: 'PESERTA',
+            id: 9002, color: '#22c55e', btnText: '#052e16', badge: 'PESERTA',
             title: 'Peserta (Pemerintah Daerah)',
             icon: '<path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'
+        },
+        {
+            id: 9003, color: '#0ea5e9', badge: 'PESERTA',
+            title: 'Peserta (Badan Usaha)',
+            icon: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/>'
+        },
+        {
+            id: 9004, color: '#14b8a6', badge: 'PESERTA',
+            title: 'Peserta (Asosiasi/Perusahaan)',
+            icon: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M12 6h.01M16 6h.01M8 10h.01M12 10h.01M16 10h.01M8 14h.01M12 14h.01M16 14h.01"/>'
         },
         {
             id: 9005, color: '#a855f7', badge: 'NARASUMBER',

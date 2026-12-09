@@ -10,10 +10,10 @@
 (function () {
     // diisi build-dummy.py dari CATS di custom-js.js (id dummy -> nama kategori)
     var DEMO_CATS = {
-        "9001": "Peserta (Badan Usaha)",
-        "9002": "Peserta (Kementerian/Lembaga)",
-        "9003": "Peserta (Asosiasi/Perusahaan)",
-        "9004": "Peserta (Pemerintah Daerah)",
+        "9001": "Peserta (Kementerian/Lembaga)",
+        "9002": "Peserta (Pemerintah Daerah)",
+        "9003": "Peserta (Badan Usaha)",
+        "9004": "Peserta (Asosiasi/Perusahaan)",
         "9005": "Narasumber",
         "9006": "Penerima Penghargaan",
         "9007": "Exhibitor (Booth Pameran)",
