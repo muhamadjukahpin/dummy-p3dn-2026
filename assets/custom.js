@@ -13,8 +13,9 @@
 (function () {
     /* ====== ISI DI SINI ====== */
     var EVENT_TITLE = 'Konfirmasi Kehadiran';
-    var EVENT_SUBTITLE = 'Pameran dan Penghargaan Penggunaan Produk Dalam Negeri Kementerian Perindustrian';
-    var EVENT_DATE = 'Jakarta, 14 Desember 2026'; // kosong = tidak ditampilkan
+    // revisi klien: tanggal di dalam judul, dalam kurung, setelah "Kementerian Perindustrian"
+    var EVENT_SUBTITLE = 'Pameran dan Penghargaan Penggunaan Produk Dalam Negeri Kementerian Perindustrian (Jakarta, 14 Desember Tahun 2026)';
+    var EVENT_DATE = ''; // label tanggal terpisah; kosong = tidak ditampilkan
 
     // id = category_id di portal (0 = belum diisi -> tombol nonaktif)
     // name = nama kategori di portal (dipakai mencocokkan kategori di halaman ?c=)
