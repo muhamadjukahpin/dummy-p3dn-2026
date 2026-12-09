@@ -524,6 +524,7 @@ body.p3dn-body {
 }
 
 .p3dn-body #section-rsvp .sec-content {
+    box-sizing: border-box;
     width: 100%;
     left: 0;
     right: 0;
