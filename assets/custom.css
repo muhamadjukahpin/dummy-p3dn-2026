@@ -601,3 +601,74 @@ body.p3dn-body {
 .p3dn-body #footer a:hover {
     text-decoration: underline;
 }
+
+/* ---------- daftar saran Instansi/Perusahaan ---------- */
+.p3dn-ac-host {
+    position: relative;
+}
+
+.p3dn-ac {
+    position: absolute;
+    z-index: 30;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    max-height: 300px;
+    overflow-y: auto;
+    padding: 6px 0;
+    border-radius: 12px;
+    background: #0f172a;
+    border: 1px solid #2a3449;
+    box-shadow: 0 18px 40px -12px rgba(0, 0, 0, .7);
+    text-align: left;
+}
+
+.p3dn-ac[hidden] {
+    display: none;
+}
+
+.p3dn-ac-group {
+    position: sticky;
+    top: -6px;
+    padding: 8px 14px 6px;
+    background: #0f172a;
+    color: #d4a72c;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+}
+
+.p3dn-ac-opt {
+    padding: 9px 14px;
+    color: #e2e8f0;
+    font-size: 14px;
+    line-height: 1.4;
+    cursor: pointer;
+}
+
+.p3dn-ac-opt:hover,
+.p3dn-ac-opt.is-active {
+    background: #1e293b;
+    color: #fff;
+}
+
+.p3dn-ac-opt mark {
+    padding: 0;
+    background: none;
+    color: var(--c, #d4a72c);
+    font-weight: 700;
+}
+
+.p3dn-ac-empty {
+    padding: 12px 14px;
+    color: #94a3b8;
+    font-size: 13px;
+}
+
+.p3dn-ac-hint {
+    margin-top: 6px;
+    color: #7c8aa3;
+    font-size: 12px;
+    line-height: 1.5;
+}
