@@ -452,7 +452,7 @@
 
         var rows = [
             ['Nama', getGuestData('fullname')],
-            ['Jabatan', guestCustomValue(JABATAN_FIELD), 'p3dn-data-hl'],
+            ['Jabatan', guestCustomValue(JABATAN_FIELD)],
             ['Instansi/Perusahaan', getGuestData('address')],
             ['Kategori', cat ? cat.title : getGuestData('category_name')]
         ].filter(function (r) { return r[1]; });
@@ -474,7 +474,7 @@
             + '<dl class="p3dn-data">';
 
         rows.forEach(function (r) {
-            html += '<div' + (r[2] ? ' class="' + r[2] + '"' : '') + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+            html += '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
         });
 
         html += '</dl>'

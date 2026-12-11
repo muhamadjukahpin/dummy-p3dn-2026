@@ -464,17 +464,6 @@ body.p3dn-body {
     word-break: break-word;
 }
 
-/* Jabatan: ditonjolkan supaya petugas bisa memilah VIP/VVIP sebelum scan */
-.p3dn-data > .p3dn-data-hl dt {
-    color: #d4a72c;
-}
-
-.p3dn-data > .p3dn-data-hl dd {
-    color: #f5c542;
-    font-size: 16px;
-    font-weight: 700;
-}
-
 .p3dn-ss {
     display: flex;
     align-items: flex-start;
