@@ -406,20 +406,20 @@ body.p3dn-body {
 
 .p3dn-qr {
     display: inline-block;
-    padding: 14px;
-    border-radius: 16px;
+    padding: 10px;
+    border-radius: 14px;
     background: #fff;
 }
 
 .p3dn-qr img {
     display: block;
-    width: 240px;
+    width: 170px;
     max-width: 100%;
     height: auto;
 }
 
 .p3dn-qr-empty {
-    width: 240px;
+    width: 170px;
     padding: 40px 16px;
     color: #334155;
     font-size: 14px;
@@ -462,6 +462,17 @@ body.p3dn-body {
     font-weight: 600;
     text-align: right;
     word-break: break-word;
+}
+
+/* Jabatan: ditonjolkan supaya petugas bisa memilah VIP/VVIP sebelum scan */
+.p3dn-data > .p3dn-data-hl dt {
+    color: #d4a72c;
+}
+
+.p3dn-data > .p3dn-data-hl dd {
+    color: #f5c542;
+    font-size: 16px;
+    font-weight: 700;
 }
 
 .p3dn-ss {

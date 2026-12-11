@@ -16,6 +16,7 @@
     // revisi klien: tanggal di dalam judul, dalam kurung, setelah "Kementerian Perindustrian"
     var EVENT_SUBTITLE = 'Pameran dan Penghargaan Penggunaan Produk Dalam Negeri Kementerian Perindustrian (Jakarta, 14 Desember Tahun 2026)';
     var EVENT_DATE = ''; // label tanggal terpisah; kosong = tidak ditampilkan
+    var JABATAN_FIELD = '3721'; // custom form Jabatan, tampil di kartu QR (halaman ?c=)
 
     // id = category_id di portal (0 = belum diisi -> tombol nonaktif)
     // name = nama kategori di portal (dipakai mencocokkan kategori di halaman ?c=)
@@ -418,6 +419,26 @@
     }
 
     /* ---------------------------- PERSONAL ----------------------------- */
+    // Jabatan tidak ada di getGuestData() event ini. Nilainya diambil dari form personal
+    // bawaan (#form-rsvp, disembunyikan) yang sudah terisi additional_data tamu.
+    // Syarat: field Jabatan aktif di custom form RSVP personal.
+    function guestCustomValue(fid) {
+        var add = getGuestData('additional_data');
+        if (add && typeof add === 'object' && add[fid] != null && add[fid] !== '') {
+            return Array.isArray(add[fid]) ? add[fid].join(', ') : String(add[fid]);
+        }
+        var wrap = document.querySelector('.input-rsvp-' + fid);
+        if (!wrap) return '';
+        var el = wrap.querySelector('[name="additional_data[' + fid + ']"]:checked')
+            || wrap.querySelector('[name^="additional_data[' + fid + ']"]:not([type="radio"]):not([type="checkbox"])');
+        if (!el) return '';
+        if (el.tagName === 'SELECT' && el.multiple) {
+            return Array.prototype.filter.call(el.options, function (o) { return o.selected; })
+                .map(function (o) { return o.value; }).join(', ');
+        }
+        return String(el.value || '').trim();
+    }
+
     function renderTicket(anchor) {
         var code = guestCode();
         var cat = catByName(getGuestData('category_name'));
@@ -431,6 +452,7 @@
 
         var rows = [
             ['Nama', getGuestData('fullname')],
+            ['Jabatan', guestCustomValue(JABATAN_FIELD), 'p3dn-data-hl'],
             ['Instansi/Perusahaan', getGuestData('address')],
             ['Kategori', cat ? cat.title : getGuestData('category_name')]
         ].filter(function (r) { return r[1]; });
@@ -452,7 +474,7 @@
             + '<dl class="p3dn-data">';
 
         rows.forEach(function (r) {
-            html += '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+            html += '<div' + (r[2] ? ' class="' + r[2] + '"' : '') + '><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
         });
 
         html += '</dl>'

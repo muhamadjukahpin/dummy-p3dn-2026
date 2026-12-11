@@ -92,6 +92,7 @@
             code: code,
             fullname: 'Contoh Nama Peserta',
             address: 'Contoh Instansi / Perusahaan',
+            jabatan: 'Contoh Jabatan',
             telephone: '081234567890',
             email: 'contoh@email.com',
             category_name: DEMO_CATS[Object.keys(DEMO_CATS)[0]] || '',
@@ -109,6 +110,10 @@
         anchor.innerHTML = '<form id="form-rsvp">'
             + '<div class="custom-elmidxhitler01" style="display:none">'
             + '<div class="qrcode">' + (qrSrc ? '<img src="' + qrSrc + '" alt="">' : '') + '</div>'
+            + '</div>'
+            // seperti webinv: form personal terisi additional_data tamu (Jabatan dibaca custom.js dari sini)
+            + '<div class="uk-margin input-rsvp-3721" data-field-id="3721" style="display:none">'
+            + '<input type="text" class="uk-input" name="additional_data[3721]" value="' + esc(guest.jabatan || '') + '">'
             + '</div></form>';
 
         // tombol Download dari custom.js mengarah ke ?c=..&download_qrcode=1 (server);
